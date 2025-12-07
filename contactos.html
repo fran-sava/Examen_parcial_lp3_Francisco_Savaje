@@ -1,0 +1,153 @@
+<!-- Documento HTML5 -->
+<!DOCTYPE html>
+<!-- Inicio del HTML, idioma español -->
+<html lang="es">
+<head>
+    <!-- Codificación de caracteres -->
+    <meta charset="UTF-8">
+    <!-- Título de la pestaña -->
+    <title>Contactos</title>
+
+    <!-- Estilos CSS internos -->
+    <style>
+        /* Estilo general del cuerpo */
+        body {
+            font-family: Arial, Helvetica, sans-serif; /* Tipo de letra */
+            padding: 20px;                             /* Espacio interno */
+        }
+
+        /* Estilo del menú superior */
+        nav {
+            background-color: #333;  /* Fondo oscuro */
+            margin-bottom: 20px;     /* Espacio abajo del menú */
+        }
+
+        /* Lista del menú */
+        nav ul {
+            list-style: none; /* Sin viñetas */
+            display: flex;    /* Ítems en una fila */
+        }
+
+        /* Elementos individuales del menú */
+        nav ul li {
+            margin-right: 15px; /* Espacio entre ítems */
+        }
+
+        /* Enlaces dentro del menú */
+        nav a {
+            color: white;             /* Texto blanco */
+            text-decoration: none;    /* Sin subrayado */
+            display: block;           /* Bloque completo clickeable */
+            padding: 10px 15px;       /* Espaciado interno */
+        }
+
+        /* Efecto hover en el menú */
+        nav a:hover {
+            background-color: #555; /* Fondo más claro al pasar el mouse */
+        }
+
+        /* ESTILOS FORMULARIO */
+
+        /* Contenedor del formulario */
+        form {
+            max-width: 400px;           /* Ancho máximo */
+            padding: 20px;              /* Espaciado interno */
+            border: 1px solid #ccc;     /* Borde alrededor */
+        }
+
+        /* Estilo de las etiquetas de texto */
+        label {
+            font-weight: bold; /* Texto en negrita */
+        }
+
+        /* Campos de entrada y área de texto */
+        input, textarea {
+            width: 100%;         /* Ocupan todo el ancho disponible */
+            padding: 10px;       /* Espaciado interno */
+            margin-bottom: 15px; /* Espacio inferior entre campos */
+        }
+
+        /* Estilo del botón de enviar */
+        button {
+            padding: 10px 20px;          /* Tamaño del botón */
+            background-color: #007bff;   /* Color de fondo azul */
+            color: white;                /* Texto blanco */
+            border: none;                /* Sin borde */
+            cursor: pointer;             /* Cursor de mano */
+        }
+
+        /* Efecto hover del botón */
+        button:hover {
+            background-color: #0056b3; /* Azul más oscuro */
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Menú de navegación (mismo que en la página de inicio) -->
+    <nav>
+        <ul>
+            <!-- Vuelve a la página de inicio -->
+            <li><a href="index.html">Inicio</a></li>
+            <!-- Página actual de contactos -->
+            <li><a href="contactos.html">Contactos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Título de la página de contactos -->
+    <h1>Formulario de Contactos</h1>
+
+    <!-- Formulario de contacto -->
+    <!-- action: archivo que procesa los datos (resultado.php) -->
+    <!-- method="GET": envía los datos por la URL -->
+    <!-- onsubmit: llama a la función JS para validar antes de enviar -->
+    <form action="resultado.php" method="GET" onsubmit="return validarFormulario()">
+        <!-- Etiqueta para el campo nombre -->
+        <label>Nombre y Apellido:</label>
+        <!-- Campo de texto para el nombre (id para usarlo en JS, required para HTML5) -->
+        <input type="text" name="nombre" id="nombre" required>
+
+        <!-- Etiqueta para el campo mensaje -->
+        <label>Mensaje (solo números):</label>
+        <!-- Área de texto para el mensaje (también validada y requerida) -->
+        <textarea name="mensaje" id="mensaje" required></textarea>
+
+        <!-- Botón de envío del formulario -->
+        <button type="submit">Enviar</button>
+    </form>
+
+    <!-- Bloque de JavaScript para validar el formulario -->
+    <script>
+        // Función que se ejecuta cuando se intenta enviar el formulario
+        function validarFormulario() {
+            // Obtiene el valor del campo "nombre"
+            let nombre = document.getElementById("nombre").value;
+            // Obtiene el valor del campo "mensaje"
+            let mensaje = document.getElementById("mensaje").value;
+
+            // Expresión regular para permitir solo letras y espacios
+            let soloLetras = /^[A-Za-z\s]+$/;
+
+            // Si el nombre NO cumple con solo letras...
+            if (!soloLetras.test(nombre)) {
+                alert("El nombre solo puede contener letras."); // Mensaje de error
+                return false; // Cancela el envío del formulario
+            }
+
+            // Expresión regular para permitir solo números
+            let soloNumeros = /^[0-9]+$/;
+
+            // Si el mensaje NO cumple con solo números...
+            if (!soloNumeros.test(mensaje)) {
+                alert("El mensaje solo puede contener números."); // Mensaje de error
+                return false; // Cancela el envío
+            }
+
+            // Si ambas validaciones pasan, permite el envío del formulario
+            return true;
+        }
+    </script>
+
+</body>
+</html>

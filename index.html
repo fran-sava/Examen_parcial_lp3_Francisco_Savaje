@@ -1,0 +1,216 @@
+<!-- Indica que el documento es HTML5 -->
+<!DOCTYPE html>
+<!-- Inicio del documento HTML, idioma español -->
+<html lang="es">
+<head>
+    <!-- Configura la codificación de caracteres a UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Título que se verá en la pestaña del navegador -->
+    <title>Examen parcial LP3 - Francisco Savaje</title>
+
+    <!-- Bloque de estilos CSS internos -->
+    <style>
+        /* ====== ESTILOS BÁSICOS ====== */
+
+        /* Aplica a todos los elementos */
+        * {
+            box-sizing: border-box; /* Incluye borde y padding dentro del ancho/alto */
+            margin: 0;              /* Elimina margen por defecto */
+            padding: 0;             /* Elimina padding por defecto */
+        }
+
+        /* Estilo general del cuerpo del documento */
+        body {
+            font-family: Arial, Helvetica, sans-serif; /* Fuente del texto */
+            padding: 20px;                             /* Espaciado interior */
+        }
+
+        /* ====== MENÚ ====== */
+
+        /* Barra de navegación principal */
+        nav {
+            background-color: #333; /* Fondo oscuro del menú */
+            margin-bottom: 20px;    /* Espacio debajo del menú */
+        }
+
+        /* Lista del menú (Inicio / Contactos) */
+        nav ul {
+            list-style: none; /* Quita viñetas de la lista */
+            display: flex;    /* Coloca los ítems en línea horizontal */
+        }
+
+        /* Cada ítem del menú */
+        nav ul li {
+            margin-right: 15px; /* Espacio entre cada ítem */
+        }
+
+        /* Enlaces dentro del menú */
+        nav a {
+            color: white;             /* Texto en blanco */
+            text-decoration: none;    /* Sin subrayado */
+            display: block;           /* Ocupa todo el área del li */
+            padding: 10px 15px;       /* Espaciado interno del enlace */
+        }
+
+        /* Efecto al pasar el mouse sobre los enlaces del menú */
+        nav a:hover {
+            background-color: #555; /* Cambia el fondo al pasar el mouse */
+        }
+
+        /* ====== GALERÍA RESPONSIVE ====== */
+
+        /* Contenedor de la galería de imágenes */
+        .galeria {
+            display: flex;       /* Coloca las imágenes en fila */
+            flex-wrap: wrap;     /* Permite que bajen a otra línea si no entran */
+            gap: 10px;           /* Espacio entre contenedores de imágenes */
+            margin-bottom: 20px; /* Espacio debajo de la galería */
+        }
+
+        /* Imágenes dentro de la galería */
+        .galeria img {
+            width: 100%;   /* La imagen ocupa todo el ancho del contenedor */
+            height: auto;  /* Altura proporcional */
+            display: block;/* Quita espacios extra de imágenes en línea */
+        }
+
+        /* Contenedor que envuelve cada imagen (para el hover) */
+        .contenedor-hover {
+            flex: 1 1 calc(25% - 10px); /* 4 columnas aproximadas en escritorio */
+            border: 1px solid #ccc;     /* Borde gris alrededor */
+            padding: 5px;               /* Espacio interno */
+            transition: background-color 0.3s ease; /* Suaviza el cambio de color */
+        }
+
+        /* Efecto al pasar el mouse por encima del contenedor */
+        .contenedor-hover:hover {
+            background-color: #e0e0e0; /* Cambia el color de fondo */
+        }
+
+        /* Media query para pantallas pequeñas (ej: celulares) */
+        @media (max-width: 768px) {
+            .contenedor-hover {
+                flex: 1 1 100%; /* Cada imagen ocupa todo el ancho (una debajo de otra) */
+            }
+        }
+
+        /* ====== CUATRO COLUMNAS ====== */
+
+        /* Contenedor del texto en 4 columnas */
+        .cuatro-columnas {
+            display: grid;                          /* Usa grid para las columnas */
+            grid-template-columns: repeat(4, 1fr);  /* 4 columnas de igual ancho */
+            gap: 10px;                              /* Espacio entre columnas */
+            margin-top: 20px;                       /* Espacio superior */
+            margin-bottom: 20px;                    /* Espacio inferior */
+        }
+
+        /* Estilo de cada párrafo dentro de las 4 columnas */
+        .cuatro-columnas p {
+            border: 1px solid #ccc; /* Borde gris alrededor del texto */
+            padding: 10px;          /* Espacio interno */
+        }
+
+        /* En pantallas pequeñas, las columnas se apilan una debajo de otra */
+        @media (max-width: 768px) {
+            .cuatro-columnas {
+                grid-template-columns: 1fr; /* Solo una columna */
+            }
+        }
+
+        /* ====== BOTÓN ====== */
+
+        /* Estilo del botón que muestra la alerta */
+        .btn-alerta {
+            padding: 10px 20px;          /* Tamaño del botón */
+            border: none;                /* Sin borde por defecto */
+            background-color: #007bff;   /* Color azul del botón */
+            color: white;                /* Texto en blanco */
+            cursor: pointer;             /* Cursor de mano */
+            margin-bottom: 30px;         /* Espacio debajo del botón */
+        }
+
+        /* Efecto al pasar el mouse sobre el botón */
+        .btn-alerta:hover {
+            background-color: #0056b3; /* Azul más oscuro */
+        }
+
+        /* ====== FOOTER ====== */
+
+        /* Pie de página */
+        footer {
+            border-top: 1px solid #ccc; /* Línea superior */
+            margin-top: 30px;           /* Espacio antes del footer */
+            padding-top: 10px;          /* Espacio interno superior */
+            font-size: 14px;            /* Tamaño de letra más chico */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ CON 2 ITEMS (Inicio y Contactos) -->
+    <nav>
+        <ul>
+            <!-- Enlace a la misma página de inicio -->
+            <li><a href="index.html">Inicio</a></li>
+            <!-- Enlace a la página de contactos -->
+            <li><a href="contactos.html">Contactos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Título principal de la página -->
+    <h1>Inicio</h1>
+
+    <!-- Contenedor de la galería de imágenes -->
+    <div class="galeria">
+        <!-- Cada div contiene una imagen con efecto hover -->
+        <div class="contenedor-hover">
+            <img src="img/black-clover-esta-acabando-2.jpg" alt="Imagen 1">
+        </div>
+        <div class="contenedor-hover">
+            <img src="img/figura-estatua-monkey-d-luffy-one-piece.webp" alt="Imagen 2">
+        </div>
+        <div class="contenedor-hover">
+            <img src="img/imagen-de-naruto.webp" alt="Imagen 3">
+        </div>
+        <div class="contenedor-hover">
+            <img src="img/MV5BYjg3M2I1YWMtMjcwNS00N2U4LThiNDMtY2IyN2VjY2EwNDRlXkEyXkFqcGc@._V1_QL75_UY281_CR31,0,500,281_.jpg" alt="Imagen 4">
+        </div>
+    </div>
+
+    <!-- Título de la sección de información en 4 columnas -->
+    <h2>Información</h2>
+
+    <!-- Contenedor del texto en 4 columnas -->
+    <div class="cuatro-columnas">
+        <!-- Cada párrafo es una columna de texto de ejemplo -->
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi error, sequi et voluptate provident fuga amet quos eius dolore deserunt, ipsa esse culpa sint quam ratione est fugiat. Placeat, sapiente..</p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi error, sequi et voluptate provident fuga amet quos eius dolore deserunt, ipsa esse culpa sint quam ratione est fugiat. Placeat, sapiente..</p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi error, sequi et voluptate provident fuga amet quos eius dolore deserunt, ipsa esse culpa sint quam ratione est fugiat. Placeat, sapiente..</p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi error, sequi et voluptate provident fuga amet quos eius dolore deserunt, ipsa esse culpa sint quam ratione est fugiat. Placeat, sapiente..</p>
+    </div>
+
+    <!-- Botón que ejecuta una función JavaScript al hacer clic -->
+    <button class="btn-alerta" onclick="mostrarAlerta()">Mostrar alerta</button>
+
+    <!-- Pie de página con nombre, número de contacto y link a LinkedIn -->
+    <footer>
+        <p>
+            Francisco Savaje — 0986112479 —
+            <a href="https://www.linkedin.com/feed/" target="_blank">LinkedIn</a>
+        </p>
+    </footer>
+
+    <!-- Bloque de JavaScript para el botón y el console.log -->
+    <script>
+        // Función que se ejecuta al hacer clic en el botón
+        function mostrarAlerta() {
+            alert("Hola! Este es el mensaje del botón de Inicio."); // Muestra un mensaje emergente
+        }
+
+        // Mensaje que se mostrará en la consola del navegador
+        console.log("Mensaje desde la página de Inicio");
+    </script>
+</body>
+</html>
+
